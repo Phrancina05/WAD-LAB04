@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lab 4 — Registration & Profile Cards</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>Student Registration — Lab 4</h1>
+
+    <form id="regForm" novalidate>
+      <div class="field">
+        <label for="first">First name <span aria-hidden="true">*</span></label>
+        <input type="text" id="first" name="first" required />
+        <small class="error" id="err-first" aria-live="polite"></small>
+      </div>
+
+      <div class="field">
+        <label for="last">Last name <span aria-hidden="true">*</span></label>
+        <input type="text" id="last" name="last" required />
+        <small class="error" id="err-last" aria-live="polite"></small>
+      </div>
+
+      <div class="field">
+        <label for="email">Email <span aria-hidden="true">*</span></label>
+        <input type="email" id="email" name="email" required />
+        <small class="error" id="err-email" aria-live="polite"></small>
+      </div>
+
+      <div class="field">
+        <label for="prog">Programme <span aria-hidden="true">*</span></label>
+        <select id="prog" name="prog" required>
+          <option value="">-- choose --</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Information Systems">Information Systems</option>
+          <option value="Software Development">Software Development</option>
+        </select>
+        <small class="error" id="err-prog" aria-live="polite"></small>
+      </div>
+
+      <fieldset>
+        <legend>Year of study <span aria-hidden="true">*</span></legend>
+        <label><input type="radio" name="year" value="1" required /> 1</label>
+        <label><input type="radio" name="year" value="2" /> 2</label>
+        <label><input type="radio" name="year" value="3" /> 3</label>
+        <label><input type="radio" name="year" value="4" /> 4</label>
+        <small class="error" id="err-year" aria-live="polite"></small>
+      </fieldset>
+
+      <fieldset>
+        <legend>Interests (optional)</legend>
+        <label><input type="checkbox" name="interests" value="Web" /> Web</label>
+        <label><input type="checkbox" name="interests" value="Mobile" /> Mobile</label>
+        <label><input type="checkbox" name="interests" value="Networks" /> Networks</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="photo">Photo URL (optional)</label>
+        <input type="url" id="photo" name="photo" placeholder="https://example.com/photo.jpg" />
+        <small class="error" id="err-photo" aria-live="polite"></small>
+      </div>
+
+      <!-- messages for screen-readers and quick feedback -->
+      <div id="live" class="sr" aria-live="polite"></div>
+
+      <button type="submit">Add Student</button>
+    </form>
+
+    <section>
+      <h2>Profile Cards</h2>
+      <div id="cards" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <h2>Summary Table</h2>
+      <table id="summary" aria-describedby="live">
+        <thead>
+          <tr><th>Name</th><th>Programme</th><th>Year</th><th>Interests</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
